@@ -52,7 +52,8 @@ def obter_info_processos_top5():
 def obter_info_rede():
     info_rede = {
         "bytes_enviados": psutil.net_io_counters().bytes_sent,
-        "bytes_recebidos": psutil.net_io_counters().bytes_recv
+        "bytes_recebidos": psutil.net_io_counters().bytes_recv,
+        "conexoes": psutil.net_connections()
     }
     return info_rede
 
