@@ -6,22 +6,14 @@ HOST = "127.0.0.1"
 port = 5000
 
 def informacoes_sistema(opcao):
-    if opcao == "1":
-        return obter_info_cpu()
-    elif opcao == "2":
-        return obter_info_memoria()
-    elif opcao == "3":
-        return obter_info_disco()
-    elif opcao == "4":
-        return obter_info_processos()
-    elif opcao == "5":
-        return obter_info_processos_top5()
-    elif opcao == "6":
-        return obter_info_rede()
-    elif opcao == "7":
-        return obter_info_sistema()
-    else:
-        return {"erro": "Opção inválida"}
+    if opcao == "1": return obter_info_cpu()
+    elif opcao == "2":return obter_info_memoria()
+    elif opcao == "3":return obter_info_disco()
+    elif opcao == "4":return obter_info_processos()
+    elif opcao == "5":return obter_info_processos_top5()
+    elif opcao == "6":return obter_info_rede()
+    elif opcao == "7":return obter_info_sistema()
+    else:return {"erro": "Opção inválida"}
 
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
