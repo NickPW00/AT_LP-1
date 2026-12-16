@@ -1,12 +1,7 @@
-# cliente_ssl.py
-# O código exibe a cifra utilizada pelo servidor para estabelecer a conexão segura com o cliente, 
-# garantindo a confidencialidade, integridade e autenticidade dos dados utilizando OpenSSL
-
-import ssl, socket
+import socket
 from pathlib import Path 
 
-#HOST, PORTA = "example.com", 443
-HOST, PORTA = "127.0.0.1", 4443 # Utilizado para o teste com o servidor TLS
+HOST, PORTA = "127.0.0.1", 8080
 CAMINHO_CERT = Path(__file__).parent / "cert.pem"
 
 def enviar_requisicao(sock):
@@ -35,6 +30,7 @@ if __name__ == "__main__":
         print(f"Tentando estabelecer conexão segura com {HOST}:{PORTA} ...")
         with socket.create_connection((HOST, PORTA), timeout=10) as sock:
             print("Conexão segura com o servidor estabelecida com sucesso!")
+            enviar_requisicao(sock)
             resposta = receber_resposta(sock)
             exibir_resposta(resposta)
     except socket.gaierror as ex:
